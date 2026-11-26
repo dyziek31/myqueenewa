@@ -1,4 +1,4 @@
-export type ChatAuthor = "ja" | "ewa";
+export type ChatAuthor = "ja" | "druga";
 
 export interface ChatMessage {
   id: string;
@@ -34,5 +34,5 @@ export interface Idea {
 
 export const AUTHOR_LABELS: Record<ChatAuthor, string> = {
   ja: "Ja",
-  ewa: "Ewa",
+  druga: "Druga osoba",
 };

@@ -69,7 +69,7 @@ export default function ServicePage() {
 
   return (
     <>
-      <PageHeader title="Moja służba" subtitle="Wypisuj pomysły — odhacz, gdy zrealizujesz 👑" />
+      <PageHeader title="Moja służba" subtitle="Wypisuj pomysły — odhacz, gdy zrealizujesz" />
 
       <Card className="mb-6">
         <form onSubmit={onSubmit} className="flex flex-col gap-3">

@@ -1,9 +1,9 @@
 export const STORAGE_KEYS = {
-  chat: "myqueenewa:chat",
-  payments: "myqueenewa:payments",
-  trip: "myqueenewa:trip",
-  ideas: "myqueenewa:ideas",
-  chatAuthor: "myqueenewa:chat-author",
+  chat: "subcontrol:chat",
+  payments: "subcontrol:payments",
+  trip: "subcontrol:trip",
+  ideas: "subcontrol:ideas",
+  chatAuthor: "subcontrol:chat-author",
 } as const;
 
 function isBrowser(): boolean {

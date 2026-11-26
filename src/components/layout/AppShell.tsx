@@ -14,7 +14,7 @@ function isActive(pathname: string, href: string): boolean {
 function Brand() {
   return (
     <p className="text-base font-semibold tracking-wide">
-      my<span className="text-accent">Queen</span>Ewa <span aria-hidden>👑</span>
+      sub<span className="text-accent">control</span>
     </p>
   );
 }
