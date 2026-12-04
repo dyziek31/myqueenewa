@@ -33,7 +33,7 @@ test("pełny scenariusz: publikacja odcinka ulicy i jego zakończenie", async ({
   // 1. logowanie pracownika
   await page.goto("/admin");
   await expect(page).toHaveURL(/\/admin\/logowanie/);
-  await page.getByLabel("Adres e-mail").fill(EMAIL);
+  await page.getByLabel("Login lub adres e-mail").fill(EMAIL);
   await page.getByLabel("Hasło").fill(PASSWORD);
   await page.getByRole("button", { name: "Zaloguj się" }).click();
   await expect(page.getByRole("tab", { name: /Nowe zdarzenie/ })).toBeVisible();

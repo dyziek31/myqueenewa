@@ -33,15 +33,23 @@ export interface SignInState {
   email?: string;
 }
 
+/** Domena kont logujących się samym loginem (np. „admin” → admin@pwik-mapa.local). */
+const LOGIN_DOMAIN = "pwik-mapa.local";
+
+function loginToEmail(login: string): string {
+  const v = login.trim().toLowerCase();
+  return v.includes("@") ? v : `${v}@${LOGIN_DOMAIN}`;
+}
+
 const signInSchema = z.object({
-  email: z.email("Podaj poprawny adres e-mail."),
+  email: z.email("Podaj poprawny login lub adres e-mail."),
   password: z.string().min(1, "Podaj hasło."),
   next: z.string().optional(),
 });
 
 export async function signIn(_prev: SignInState, formData: FormData): Promise<SignInState> {
   const parsed = signInSchema.safeParse({
-    email: String(formData.get("email") ?? "").trim(),
+    email: loginToEmail(String(formData.get("email") ?? "")),
     password: String(formData.get("password") ?? ""),
     next: String(formData.get("next") ?? ""),
   });
@@ -54,7 +62,7 @@ export async function signIn(_prev: SignInState, formData: FormData): Promise<Si
     password: parsed.data.password,
   });
   if (error || !data.user) {
-    return { error: "Nieprawidłowy e-mail lub hasło.", email };
+    return { error: "Nieprawidłowy login lub hasło.", email };
   }
   const { data: profile } = await supabase
     .from("profiles")

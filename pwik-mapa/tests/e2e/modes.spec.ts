@@ -8,7 +8,7 @@ async function login(page: Page) {
     r.fulfill({ status: 200, contentType: "image/svg+xml", body: '<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256"/>' }),
   );
   await page.goto("/admin/logowanie");
-  await page.getByLabel("Adres e-mail").fill(EMAIL);
+  await page.getByLabel("Login lub adres e-mail").fill(EMAIL);
   await page.getByLabel("Hasło").fill(PASSWORD);
   await page.getByRole("button", { name: "Zaloguj się" }).click();
   await expect(page.getByRole("tab", { name: /Nowe zdarzenie/ })).toBeVisible();
