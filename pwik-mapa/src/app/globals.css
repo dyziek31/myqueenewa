@@ -1,0 +1,208 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  --radius: 0.75rem;
+  --background: #ffffff;
+  --foreground: #0f172a;
+  --card: #ffffff;
+  --card-foreground: #0f172a;
+  --popover: #ffffff;
+  --popover-foreground: #0f172a;
+  /* granat PWiK */
+  --primary: #12306b;
+  --primary-foreground: #ffffff;
+  --secondary: #eef3fb;
+  --secondary-foreground: #12306b;
+  --muted: #f1f5f9;
+  --muted-foreground: #526077;
+  --accent: #e8f0fd;
+  --accent-foreground: #12306b;
+  --destructive: #c81e1e;
+  --border: #dbe3ee;
+  --input: #cbd5e1;
+  --ring: #1d5fd6;
+  --brand-blue: #1d5fd6;
+  --brand-sky: #0ea5e9;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-brand-blue: var(--brand-blue);
+  --color-brand-sky: var(--brand-sky);
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html,
+  body {
+    @apply bg-background text-foreground;
+    -webkit-font-smoothing: antialiased;
+  }
+}
+
+/* --- Mapa ------------------------------------------------------------------ */
+
+.pwik-map {
+  background: #eef2f6;
+  font-family: inherit;
+}
+
+/* stonowany, jasny podkład OSM */
+.pwik-map .leaflet-tile-pane {
+  filter: grayscale(0.6) saturate(0.85) brightness(1.04) contrast(0.92);
+}
+
+.pwik-map .leaflet-control-attribution {
+  font-size: 11px;
+  background: rgba(255, 255, 255, 0.85);
+  border-top-left-radius: 6px;
+  color: #334155;
+}
+.pwik-map .leaflet-control-attribution a {
+  color: #1e40af;
+}
+
+.pwik-map .leaflet-control-zoom {
+  border: none !important;
+  box-shadow: 0 1px 3px rgb(15 23 42 / 0.15), 0 4px 12px rgb(15 23 42 / 0.08) !important;
+  border-radius: 12px !important;
+  overflow: hidden;
+}
+.pwik-map .leaflet-control-zoom a {
+  width: 40px !important;
+  height: 40px !important;
+  line-height: 40px !important;
+  color: #12306b !important;
+  border-color: #e2e8f0 !important;
+}
+.pwik-map .leaflet-control-zoom a:focus-visible {
+  outline: 3px solid #1d5fd6;
+  outline-offset: -3px;
+}
+
+/* znaczniki zdarzeń */
+.pwik-marker {
+  background: none;
+  border: none;
+}
+.pwik-marker__pin {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 9999px;
+  border: 2.5px solid #fff;
+  box-shadow: 0 2px 6px rgb(15 23 42 / 0.35);
+  transition: transform 120ms ease;
+}
+.pwik-marker__pin svg {
+  width: 18px;
+  height: 18px;
+}
+.pwik-marker--selected .pwik-marker__pin {
+  transform: scale(1.18);
+  box-shadow: 0 0 0 4px rgb(18 48 107 / 0.35), 0 2px 8px rgb(15 23 42 / 0.4);
+}
+.pwik-marker--small .pwik-marker__pin {
+  width: 28px;
+  height: 28px;
+}
+.pwik-marker--small .pwik-marker__pin svg {
+  width: 15px;
+  height: 15px;
+}
+.pwik-marker:focus-visible {
+  outline: none;
+}
+.pwik-marker:focus-visible .pwik-marker__pin {
+  box-shadow: 0 0 0 4px #1d5fd6, 0 2px 6px rgb(15 23 42 / 0.35);
+}
+
+/* subtelna pulsacja aktywnych awarii */
+.pwik-marker--pulse .pwik-marker__pin::before {
+  content: "";
+  position: absolute;
+  inset: -3px;
+  border-radius: 9999px;
+  border: 3px solid var(--pulse-color, #dc2626);
+  animation: pwik-pulse 2.4s ease-out infinite;
+  pointer-events: none;
+}
+@keyframes pwik-pulse {
+  0% {
+    transform: scale(1);
+    opacity: 0.55;
+  }
+  70%,
+  100% {
+    transform: scale(1.9);
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pwik-marker--pulse .pwik-marker__pin::before {
+    animation: none;
+    opacity: 0;
+  }
+}
+
+.pwik-user-location {
+  width: 18px;
+  height: 18px;
+  border-radius: 9999px;
+  background: #1d5fd6;
+  border: 3px solid #fff;
+  box-shadow: 0 0 0 6px rgb(29 95 214 / 0.25);
+}
+
+.pwik-vertex {
+  background: #fff;
+  border: 3px solid #12306b;
+  border-radius: 9999px;
+}
+
+/* Geoman – większe uchwyty edycji ułatwiają pracę na tablecie */
+.pwik-map .marker-icon {
+  width: 16px !important;
+  height: 16px !important;
+  margin-left: -8px !important;
+  margin-top: -8px !important;
+  border: 2px solid #12306b !important;
+}
+
+.leaflet-container :focus-visible {
+  outline: 3px solid #1d5fd6;
+  outline-offset: 2px;
+}
+
+.scrollbar-thin {
+  scrollbar-width: thin;
+}
