@@ -1,12 +1,12 @@
 import { cn } from "@/lib/utils";
 
 /**
- * Miejsce na oficjalne logo PWiK.
- * Aby użyć właściwego logo: umieść plik w `public/logo/` (np. pwik-logo.svg)
- * i ustaw zmienną NEXT_PUBLIC_BRAND_LOGO=/logo/pwik-logo.svg.
- * Do tego czasu wyświetlany jest neutralny znacznik tekstowy „PWiK”.
+ * Logo PWiK z `public/logo/pwik.png`. Można je podmienić zmienną
+ * NEXT_PUBLIC_BRAND_LOGO (np. /logo/pwik-logo.svg); wartość „none”
+ * przywraca tekstowy znacznik „PWiK”.
  */
-const LOGO_SRC = process.env.NEXT_PUBLIC_BRAND_LOGO || "";
+const LOGO_ENV = process.env.NEXT_PUBLIC_BRAND_LOGO;
+const LOGO_SRC = LOGO_ENV === "none" ? "" : LOGO_ENV || "/logo/pwik.png";
 
 export function BrandLogo({ className }: { className?: string }) {
   if (LOGO_SRC) {
@@ -15,7 +15,7 @@ export function BrandLogo({ className }: { className?: string }) {
       <img
         src={LOGO_SRC}
         alt="PWiK Przemyśl"
-        className={cn("h-9 w-auto max-w-[120px] object-contain", className)}
+        className={cn("h-9 w-auto max-w-[90px] object-contain", className)}
       />
     );
   }

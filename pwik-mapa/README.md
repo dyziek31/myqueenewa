@@ -171,7 +171,7 @@ Publikowanie zdarzeń **nie wymaga** ponownego wdrożenia – dane są pobierane
 | `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` | tak | Vercel, lokalnie | klucz publiczny (lub `NEXT_PUBLIC_SUPABASE_ANON_KEY`) |
 | `NEXT_PUBLIC_SITE_URL` | zalecana | Vercel | adres serwisu (SEO, User-Agent dla OSM) |
 | `SUPABASE_SERVICE_ROLE_KEY` | tylko skrypt | **tylko lokalnie** | do `npm run create-user` |
-| `NEXT_PUBLIC_BRAND_LOGO` | nie | Vercel | ścieżka logo, np. `/logo/pwik-logo.svg` |
+| `NEXT_PUBLIC_BRAND_LOGO` | nie | Vercel | inne logo niż domyślne `/logo/pwik.png` (`none` = znacznik tekstowy) |
 | `NEXT_PUBLIC_MAP_TILE_URL`, `NEXT_PUBLIC_MAP_ATTRIBUTION` | nie | Vercel | własny serwer kafelków |
 | `OVERPASS_API_URL` | nie | Vercel | serwery Overpass (po przecinku) |
 | `NOMINATIM_API_URL`, `NOMINATIM_EMAIL` | nie | Vercel | serwer i kontakt dla Nominatim |
@@ -239,6 +239,6 @@ supabase/
 
 ## Logo, podkład mapowy, limity usług OSM
 
-- **Logo**: aplikacja nie zawiera oficjalnego logo. Umieść plik w `public/logo/` i ustaw `NEXT_PUBLIC_BRAND_LOGO` (szczegóły: `public/logo/README.md`).
+- **Logo**: logo PWiK jest w `public/logo/pwik.png` (dostarczone przez zamawiającego). Aby je podmienić, zastąp plik albo ustaw `NEXT_PUBLIC_BRAND_LOGO`.
 - **Podkład**: domyślnie kafelki `tile.openstreetmap.org` (z atrybucją „© Współtwórcy OpenStreetMap”), wizualnie wyciszone stylami CSS. [Zasady OSM](https://operations.osmfoundation.org/policies/tiles/) dopuszczają umiarkowany ruch; przy dużym ruchu ustaw własny lub komercyjny serwer kafelków (`NEXT_PUBLIC_MAP_TILE_URL`).
 - **Overpass / Nominatim**: zapytania idą przez serwer aplikacji (identyfikujący User-Agent), są buforowane (pamięć instancji 24 h + CDN Vercel), limitowane per IP, Nominatim max 1 zapytanie/s. Wyszukiwanie ograniczone do Przemyśla i okolic. Przy awarii serwera Overpass używany jest zapasowy, potem Nominatim, a w ostateczności panel pozwala narysować geometrię ręcznie.

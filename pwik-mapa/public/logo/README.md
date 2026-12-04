@@ -1,11 +1,9 @@
-# Logo PWiK
+# Logo
 
-Umieść tutaj oficjalny plik logo (np. `pwik-logo.svg` lub `pwik-logo.png`),
-a następnie ustaw zmienną środowiskową:
+Domyślne logo: `pwik.png` (dostarczone przez PWiK). Aby użyć innego pliku, umieść go tutaj i ustaw
 
 ```
 NEXT_PUBLIC_BRAND_LOGO=/logo/pwik-logo.svg
 ```
 
-Do tego czasu aplikacja wyświetla neutralny znacznik tekstowy „PWiK”.
-Zalecana wysokość logo: min. 72 px (wyświetlane w wysokości 36 px).
+Wartość `none` przywraca tekstowy znacznik „PWiK”.
